@@ -1,0 +1,304 @@
+{
+  "fixtures": {
+    "four_event.json": {
+      "status": "feasible",
+      "queries": {
+        "q1_e1e2": {
+          "min_delta": 3,
+          "max_delta": 8,
+          "classification": "a_before_or_simultaneous",
+          "ordering": "T_b 不早于 T_a",
+          "min_unbounded": false,
+          "max_unbounded": false
+        },
+        "q2_e2e3": {
+          "min_delta": 4,
+          "max_delta": 9,
+          "classification": "a_before_or_simultaneous",
+          "ordering": "T_b 不早于 T_a",
+          "min_unbounded": false,
+          "max_unbounded": false
+        },
+        "q3_e3e4": {
+          "min_delta": -15,
+          "max_delta": -10,
+          "classification": "b_before_or_simultaneous",
+          "ordering": "T_b 不晚于 T_a",
+          "min_unbounded": false,
+          "max_unbounded": false
+        },
+        "q4_e1e4": {
+          "min_delta": -4,
+          "max_delta": 4,
+          "classification": "both_orderings",
+          "ordering": "两种排序都可达",
+          "min_unbounded": false,
+          "max_unbounded": false
+        }
+      }
+    },
+    "shared_generation.json": {
+      "status": "feasible",
+      "queries": {
+        "shared_generation": {
+          "min_delta": 1,
+          "max_delta": 7,
+          "classification": "a_before_or_simultaneous",
+          "ordering": "T_b 不早于 T_a",
+          "min_unbounded": false,
+          "max_unbounded": false
+        },
+        "cross_generation_anchored": {
+          "min_delta": -9,
+          "max_delta": 17,
+          "classification": "both_orderings",
+          "ordering": "两种排序都可达",
+          "min_unbounded": false,
+          "max_unbounded": false
+        }
+      }
+    },
+    "empty_anchor.json": {
+      "status": "feasible",
+      "queries": {
+        "same_gen_finite": {
+          "min_delta": 0,
+          "max_delta": 4,
+          "classification": "a_before_or_simultaneous",
+          "ordering": "T_b 不早于 T_a（0 可达，存在同时端点）",
+          "min_unbounded": false,
+          "max_unbounded": false
+        },
+        "free_cross_unbounded": {
+          "min_delta": null,
+          "max_delta": null,
+          "classification": "unbounded_both",
+          "ordering": "两端无界，排序不受限",
+          "min_unbounded": true,
+          "max_unbounded": true
+        },
+        "ticketed_cross_finite": {
+          "min_delta": -15,
+          "max_delta": 15,
+          "classification": "both_orderings",
+          "ordering": "两种排序都可达",
+          "min_unbounded": false,
+          "max_unbounded": false
+        }
+      }
+    },
+    "equality_boundary.json": {
+      "status": "feasible",
+      "queries": {
+        "simul_zero": {
+          "min_delta": 0,
+          "max_delta": 0,
+          "classification": "simultaneous",
+          "ordering": "同时（时差恒为 0）",
+          "min_unbounded": false,
+          "max_unbounded": false
+        },
+        "exact_gap_pair": {
+          "min_delta": -5,
+          "max_delta": 5,
+          "classification": "both_orderings",
+          "ordering": "两种排序都可达",
+          "min_unbounded": false,
+          "max_unbounded": false
+        }
+      }
+    },
+    "contradiction.json": {
+      "status": "contradictory",
+      "queries": {},
+      "chain_refs": [
+        [
+          "anchor",
+          "au_ok"
+        ],
+        [
+          "anchor",
+          "au_bad"
+        ]
+      ],
+      "chain_rendered": "违反约束链（票 k_impossible 取分支 +）：\n   1. [anchor:au_ok · offset_upper] O_T1|1(代次偏移) − Z(绝对零点=0) ≤ 2\n   2. [anchor:au_bad · offset_lower] Z(绝对零点=0) − O_T1|1(代次偏移) ≤ -5\n  沿环把各不等式相加，左端变量全部 telescoping 为 0，右端之和 = -3；可行性要求 0 ≤ -3，但 -3 < 0，故该约束链矛盾。"
+    }
+  },
+  "four_event_enumeration": {
+    "stats": {
+      "enumerated_candidates": 3375,
+      "feasible_assignments": 1547
+    },
+    "cross_check": {
+      "q1_e1e2": {
+        "solver": [
+          3,
+          8
+        ],
+        "enumeration": [
+          3,
+          8
+        ],
+        "match": true,
+        "attainable_deltas": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "q2_e2e3": {
+        "solver": [
+          4,
+          9
+        ],
+        "enumeration": [
+          4,
+          9
+        ],
+        "match": true,
+        "attainable_deltas": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "q3_e3e4": {
+        "solver": [
+          -15,
+          -10
+        ],
+        "enumeration": [
+          -15,
+          -10
+        ],
+        "match": true,
+        "attainable_deltas": [
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10
+        ]
+      },
+      "q4_e1e4": {
+        "solver": [
+          -4,
+          4
+        ],
+        "enumeration": [
+          -4,
+          4
+        ],
+        "match": true,
+        "attainable_deltas": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "oracle_endpoint_checks": [
+      {
+        "query": "q1_e1e2",
+        "side": "min",
+        "ok": true,
+        "deltas": {
+          "q1_e1e2": 3,
+          "q2_e2e3": 5,
+          "q3_e3e4": -10,
+          "q4_e1e4": -2
+        }
+      },
+      {
+        "query": "q1_e1e2",
+        "side": "max",
+        "ok": true,
+        "deltas": {
+          "q1_e1e2": 8,
+          "q2_e2e3": 4,
+          "q3_e3e4": -10,
+          "q4_e1e4": 2
+        }
+      },
+      {
+        "query": "q2_e2e3",
+        "side": "min",
+        "ok": true,
+        "deltas": {
+          "q1_e1e2": 8,
+          "q2_e2e3": 4,
+          "q3_e3e4": -10,
+          "q4_e1e4": 2
+        }
+      },
+      {
+        "query": "q2_e2e3",
+        "side": "max",
+        "ok": true,
+        "deltas": {
+          "q1_e1e2": 7,
+          "q2_e2e3": 9,
+          "q3_e3e4": -14,
+          "q4_e1e4": 2
+        }
+      },
+      {
+        "query": "q3_e3e4",
+        "side": "min",
+        "ok": true,
+        "deltas": {
+          "q1_e1e2": 8,
+          "q2_e2e3": 9,
+          "q3_e3e4": -15,
+          "q4_e1e4": 2
+        }
+      },
+      {
+        "query": "q3_e3e4",
+        "side": "max",
+        "ok": true,
+        "deltas": {
+          "q1_e1e2": 7,
+          "q2_e2e3": 5,
+          "q3_e3e4": -10,
+          "q4_e1e4": 2
+        }
+      },
+      {
+        "query": "q4_e1e4",
+        "side": "min",
+        "ok": true,
+        "deltas": {
+          "q1_e1e2": 3,
+          "q2_e2e3": 4,
+          "q3_e3e4": -11,
+          "q4_e1e4": -4
+        }
+      },
+      {
+        "query": "q4_e1e4",
+        "side": "max",
+        "ok": true,
+        "deltas": {
+          "q1_e1e2": 7,
+          "q2_e2e3": 7,
+          "q3_e3e4": -10,
+          "q4_e1e4": 4
+        }
+      }
+    ]
+  }
+}

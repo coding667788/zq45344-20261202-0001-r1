@@ -1,0 +1,307 @@
+{
+  "status": "feasible",
+  "scale": {
+    "terminals": 2,
+    "events": 4,
+    "authorized_anchors": 0,
+    "degraded_anchors": 0,
+    "tickets": 2,
+    "constraints_active": 2,
+    "queries": 2,
+    "orientation_branches": 4,
+    "feasible_orientation_branches": 4
+  },
+  "diagnostics": {
+    "degraded_anchors": []
+  },
+  "orientations": [
+    {
+      "index": 0,
+      "code": "exact_gap:+;zero_gap:+",
+      "feasible": true
+    },
+    {
+      "index": 1,
+      "code": "exact_gap:+;zero_gap:-",
+      "feasible": true
+    },
+    {
+      "index": 2,
+      "code": "exact_gap:-;zero_gap:+",
+      "feasible": true
+    },
+    {
+      "index": 3,
+      "code": "exact_gap:-;zero_gap:-",
+      "feasible": true
+    }
+  ],
+  "queries": [
+    {
+      "id": "simul_zero",
+      "a": "z1",
+      "b": "z2",
+      "delta_definition": "Delta = T_z2 - T_z1",
+      "min_delta": 0,
+      "max_delta": 0,
+      "min_unbounded": false,
+      "max_unbounded": false,
+      "code": "simultaneous",
+      "ordering": "同时（时差恒为 0）",
+      "summary": "范围全为零：两事件真实时刻相同",
+      "branch_bounds": [
+        {
+          "branch_index": 0,
+          "code": "exact_gap:+;zero_gap:+",
+          "min_delta": 0,
+          "max_delta": 0
+        },
+        {
+          "branch_index": 1,
+          "code": "exact_gap:+;zero_gap:-",
+          "min_delta": 0,
+          "max_delta": 0
+        },
+        {
+          "branch_index": 2,
+          "code": "exact_gap:-;zero_gap:+",
+          "min_delta": 0,
+          "max_delta": 0
+        },
+        {
+          "branch_index": 3,
+          "code": "exact_gap:-;zero_gap:-",
+          "min_delta": 0,
+          "max_delta": 0
+        }
+      ],
+      "min_endpoint": {
+        "side": "min",
+        "claimed_delta": 0,
+        "actual_delta": 0,
+        "branch_orientation": {
+          "exact_gap": "+",
+          "zero_gap": "+"
+        },
+        "assignment": {
+          "true_times": {
+            "z1": 7,
+            "z2": 7,
+            "e1": 0,
+            "e2": 5
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 5
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [],
+          "deltas": {
+            "simul_zero": 0,
+            "exact_gap_pair": 5
+          }
+        }
+      },
+      "max_endpoint": {
+        "side": "max",
+        "claimed_delta": 0,
+        "actual_delta": 0,
+        "branch_orientation": {
+          "exact_gap": "+",
+          "zero_gap": "+"
+        },
+        "assignment": {
+          "true_times": {
+            "z1": 7,
+            "z2": 7,
+            "e1": 0,
+            "e2": 5
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 5
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [],
+          "deltas": {
+            "simul_zero": 0,
+            "exact_gap_pair": 5
+          }
+        }
+      },
+      "unbounded_evidence": null
+    },
+    {
+      "id": "exact_gap_pair",
+      "a": "e1",
+      "b": "e2",
+      "delta_definition": "Delta = T_e2 - T_e1",
+      "min_delta": -5,
+      "max_delta": 5,
+      "min_unbounded": false,
+      "max_unbounded": false,
+      "code": "both_orderings",
+      "ordering": "两种排序都可达",
+      "summary": "范围 [-5, 5] 横跨正负：T_b 可早于也可晚于 T_a",
+      "branch_bounds": [
+        {
+          "branch_index": 0,
+          "code": "exact_gap:+;zero_gap:+",
+          "min_delta": 5,
+          "max_delta": 5
+        },
+        {
+          "branch_index": 1,
+          "code": "exact_gap:+;zero_gap:-",
+          "min_delta": 5,
+          "max_delta": 5
+        },
+        {
+          "branch_index": 2,
+          "code": "exact_gap:-;zero_gap:+",
+          "min_delta": -5,
+          "max_delta": -5
+        },
+        {
+          "branch_index": 3,
+          "code": "exact_gap:-;zero_gap:-",
+          "min_delta": -5,
+          "max_delta": -5
+        }
+      ],
+      "min_endpoint": {
+        "side": "min",
+        "claimed_delta": -5,
+        "actual_delta": -5,
+        "branch_orientation": {
+          "exact_gap": "-",
+          "zero_gap": "+"
+        },
+        "assignment": {
+          "true_times": {
+            "z1": 7,
+            "z2": 7,
+            "e1": 0,
+            "e2": -5
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": -5
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [],
+          "deltas": {
+            "simul_zero": 0,
+            "exact_gap_pair": -5
+          }
+        }
+      },
+      "max_endpoint": {
+        "side": "max",
+        "claimed_delta": 5,
+        "actual_delta": 5,
+        "branch_orientation": {
+          "exact_gap": "+",
+          "zero_gap": "+"
+        },
+        "assignment": {
+          "true_times": {
+            "z1": 7,
+            "z2": 7,
+            "e1": 0,
+            "e2": 5
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 5
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [],
+          "deltas": {
+            "simul_zero": 0,
+            "exact_gap_pair": 5
+          }
+        }
+      },
+      "unbounded_evidence": null
+    }
+  ],
+  "violated_chain": null,
+  "contradictions": []
+}

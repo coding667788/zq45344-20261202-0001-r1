@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "矛盾输入夹具",
+    "description": "同一代次的两个授权锚点给出互不相交的偏移区间 [0,2] 与 [5,7]，形成 2 条边的负环约束链；另有一张与同代次零误差刻度差（恒为 2）不相容的 [100,120] 票，形成更长的违反链。"
+  },
+  "terminals": ["T1"],
+  "events": [
+    {"id": "c1", "terminal": "T1", "generation": 1, "tick": 10, "error": 0},
+    {"id": "c2", "terminal": "T1", "generation": 1, "tick": 12, "error": 0}
+  ],
+  "anchors": [
+    {"id": "au_ok", "terminal": "T1", "generation": 1, "tick": 10,
+     "true_time": 11, "error": 1, "note": "O_T1|1 ∈ [0,2]"},
+    {"id": "au_bad", "terminal": "T1", "generation": 1, "tick": 10,
+     "true_time": 16, "error": 1, "note": "O_T1|1 ∈ [5,7]，与 au_ok 不相交"}
+  ],
+  "degraded_anchors": [],
+  "tickets": [
+    {"id": "k_impossible", "a": "c1", "b": "c2", "min_gap": 100, "max_gap": 120}
+  ],
+  "queries": [
+    {"id": "q_contradiction", "a": "c1", "b": "c2"}
+  ]
+}

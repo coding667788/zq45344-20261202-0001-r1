@@ -1,0 +1,244 @@
+{
+  "status": "feasible",
+  "scale": {
+    "terminals": 2,
+    "events": 4,
+    "authorized_anchors": 2,
+    "degraded_anchors": 0,
+    "tickets": 0,
+    "constraints_active": 2,
+    "queries": 2,
+    "orientation_branches": 1,
+    "feasible_orientation_branches": 1
+  },
+  "diagnostics": {
+    "degraded_anchors": []
+  },
+  "orientations": [
+    {
+      "index": 0,
+      "code": "(empty)",
+      "feasible": true
+    }
+  ],
+  "queries": [
+    {
+      "id": "shared_generation",
+      "a": "s1",
+      "b": "s2",
+      "delta_definition": "Delta = T_s2 - T_s1",
+      "min_delta": 1,
+      "max_delta": 7,
+      "min_unbounded": false,
+      "max_unbounded": false,
+      "code": "a_before_or_simultaneous",
+      "ordering": "T_b 不早于 T_a",
+      "summary": "时差恒 ≥ 1：查询中第二个事件不早于第一个",
+      "branch_bounds": [
+        {
+          "branch_index": 0,
+          "code": "(empty)",
+          "min_delta": 1,
+          "max_delta": 7
+        }
+      ],
+      "min_endpoint": {
+        "side": "min",
+        "claimed_delta": 1,
+        "actual_delta": 1,
+        "branch_orientation": {},
+        "assignment": {
+          "true_times": {
+            "s1": 102,
+            "s2": 103,
+            "c1": 98,
+            "c2": 98
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": -5
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [],
+          "deltas": {
+            "shared_generation": 1,
+            "cross_generation_anchored": 0
+          }
+        }
+      },
+      "max_endpoint": {
+        "side": "max",
+        "claimed_delta": 7,
+        "actual_delta": 7,
+        "branch_orientation": {},
+        "assignment": {
+          "true_times": {
+            "s1": 98,
+            "s2": 105,
+            "c1": 98,
+            "c2": 98
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": -5
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [],
+          "deltas": {
+            "shared_generation": 7,
+            "cross_generation_anchored": 0
+          }
+        }
+      },
+      "unbounded_evidence": null
+    },
+    {
+      "id": "cross_generation_anchored",
+      "a": "c1",
+      "b": "c2",
+      "delta_definition": "Delta = T_c2 - T_c1",
+      "min_delta": -9,
+      "max_delta": 17,
+      "min_unbounded": false,
+      "max_unbounded": false,
+      "code": "both_orderings",
+      "ordering": "两种排序都可达",
+      "summary": "范围 [-9, 17] 横跨正负：T_b 可早于也可晚于 T_a",
+      "branch_bounds": [
+        {
+          "branch_index": 0,
+          "code": "(empty)",
+          "min_delta": -9,
+          "max_delta": 17
+        }
+      ],
+      "min_endpoint": {
+        "side": "min",
+        "claimed_delta": -9,
+        "actual_delta": -9,
+        "branch_orientation": {},
+        "assignment": {
+          "true_times": {
+            "s1": 102,
+            "s2": 103,
+            "c1": 107,
+            "c2": 98
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 5
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": -5
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [],
+          "deltas": {
+            "shared_generation": 1,
+            "cross_generation_anchored": -9
+          }
+        }
+      },
+      "max_endpoint": {
+        "side": "max",
+        "claimed_delta": 17,
+        "actual_delta": 17,
+        "branch_orientation": {},
+        "assignment": {
+          "true_times": {
+            "s1": 102,
+            "s2": 103,
+            "c1": 93,
+            "c2": 110
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 0
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": -5
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 5
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [],
+          "deltas": {
+            "shared_generation": 1,
+            "cross_generation_anchored": 17
+          }
+        }
+      },
+      "unbounded_evidence": null
+    }
+  ],
+  "violated_chain": null,
+  "contradictions": []
+}

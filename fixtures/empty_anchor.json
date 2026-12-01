@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "空锚夹具",
+    "description": "没有任何授权锚点；只有一个与赋值无关的降级锚点（仅诊断）。同代次查询仍有限（偏移抵消）；跨分量无链查询两端无界；有票连接的跨代次查询由票给出有限界。"
+  },
+  "terminals": ["T1", "T2"],
+  "events": [
+    {"id": "p1", "terminal": "T1", "generation": 1, "tick": 10, "error": 1},
+    {"id": "p2", "terminal": "T1", "generation": 1, "tick": 12, "error": 1},
+    {"id": "r1", "terminal": "T2", "generation": 1, "tick": 50, "error": 1},
+    {"id": "r2", "terminal": "T2", "generation": 2, "tick": 60, "error": 1}
+  ],
+  "anchors": [],
+  "degraded_anchors": [
+    {"id": "dg1", "terminal": "T1", "generation": 1, "tick": 10,
+     "true_time": 1000, "error": 0, "status": "degraded",
+     "note": "空锚场景下的降级锚点：不提供任何可信约束"}
+  ],
+  "tickets": [
+    {"id": "tk1", "a": "r1", "b": "r2", "min_gap": 5, "max_gap": 15}
+  ],
+  "queries": [
+    {"id": "same_gen_finite", "a": "p1", "b": "p2"},
+    {"id": "free_cross_unbounded", "a": "p1", "b": "r1"},
+    {"id": "ticketed_cross_finite", "a": "r1", "b": "r2"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "true_times": {
+    "e1": 14,
+    "e2": 17,
+    "e3": 21,
+    "e4": 11
+  },
+  "generation_offsets": [
+    {
+      "terminal": "T1",
+      "generation": 1,
+      "generation_key": "T1|1",
+      "offset": 2
+    },
+    {
+      "terminal": "T2",
+      "generation": 1,
+      "generation_key": "T2|1",
+      "offset": 3
+    },
+    {
+      "terminal": "T2",
+      "generation": 2,
+      "generation_key": "T2|2",
+      "offset": 6
+    }
+  ]
+}

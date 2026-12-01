@@ -1,0 +1,153 @@
+{
+  "status": "contradictory",
+  "scale": {
+    "terminals": 1,
+    "events": 2,
+    "authorized_anchors": 2,
+    "degraded_anchors": 0,
+    "tickets": 1,
+    "constraints_active": 3,
+    "queries": 1,
+    "orientation_branches": 2,
+    "feasible_orientation_branches": 0
+  },
+  "diagnostics": {
+    "degraded_anchors": []
+  },
+  "orientations": [
+    {
+      "index": 0,
+      "code": "k_impossible:+",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "anchor",
+          "au_bad",
+          "offset_lower"
+        ],
+        [
+          "anchor",
+          "au_ok",
+          "offset_upper"
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "code": "k_impossible:-",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "anchor",
+          "au_bad",
+          "offset_lower"
+        ],
+        [
+          "anchor",
+          "au_ok",
+          "offset_upper"
+        ]
+      ]
+    }
+  ],
+  "queries": [],
+  "violated_chain": {
+    "orientation": {
+      "k_impossible": "+"
+    },
+    "orientation_text": "票 k_impossible 取分支 +",
+    "total_weight": -3,
+    "links": [
+      {
+        "step": 1,
+        "kind": "anchor",
+        "constraint_ref": "au_ok",
+        "role": "offset_upper",
+        "description": "授权锚点 au_ok：代次偏移 ≤ 2（可信区间 [0, 2]）",
+        "from_node": "Z",
+        "to_node": "O::T1|1",
+        "bound_weight": 2,
+        "inequality": "O_T1|1(代次偏移) − Z(绝对零点=0) ≤ 2"
+      },
+      {
+        "step": 2,
+        "kind": "anchor",
+        "constraint_ref": "au_bad",
+        "role": "offset_lower",
+        "description": "授权锚点 au_bad：代次偏移 ≥ 5（可信区间 [5, 7]）",
+        "from_node": "O::T1|1",
+        "to_node": "Z",
+        "bound_weight": -5,
+        "inequality": "Z(绝对零点=0) − O_T1|1(代次偏移) ≤ -5"
+      }
+    ],
+    "rendered": "违反约束链（票 k_impossible 取分支 +）：\n   1. [anchor:au_ok · offset_upper] O_T1|1(代次偏移) − Z(绝对零点=0) ≤ 2\n   2. [anchor:au_bad · offset_lower] Z(绝对零点=0) − O_T1|1(代次偏移) ≤ -5\n  沿环把各不等式相加，左端变量全部 telescoping 为 0，右端之和 = -3；可行性要求 0 ≤ -3，但 -3 < 0，故该约束链矛盾。",
+    "signature": [
+      [
+        "anchor",
+        "au_bad",
+        "offset_lower"
+      ],
+      [
+        "anchor",
+        "au_ok",
+        "offset_upper"
+      ]
+    ],
+    "orientation_count": 2,
+    "first_orientation_text": "票 k_impossible 取分支 +"
+  },
+  "contradictions": [
+    {
+      "orientation": {
+        "k_impossible": "+"
+      },
+      "orientation_text": "票 k_impossible 取分支 +",
+      "total_weight": -3,
+      "links": [
+        {
+          "step": 1,
+          "kind": "anchor",
+          "constraint_ref": "au_ok",
+          "role": "offset_upper",
+          "description": "授权锚点 au_ok：代次偏移 ≤ 2（可信区间 [0, 2]）",
+          "from_node": "Z",
+          "to_node": "O::T1|1",
+          "bound_weight": 2,
+          "inequality": "O_T1|1(代次偏移) − Z(绝对零点=0) ≤ 2"
+        },
+        {
+          "step": 2,
+          "kind": "anchor",
+          "constraint_ref": "au_bad",
+          "role": "offset_lower",
+          "description": "授权锚点 au_bad：代次偏移 ≥ 5（可信区间 [5, 7]）",
+          "from_node": "O::T1|1",
+          "to_node": "Z",
+          "bound_weight": -5,
+          "inequality": "Z(绝对零点=0) − O_T1|1(代次偏移) ≤ -5"
+        }
+      ],
+      "rendered": "违反约束链（票 k_impossible 取分支 +）：\n   1. [anchor:au_ok · offset_upper] O_T1|1(代次偏移) − Z(绝对零点=0) ≤ 2\n   2. [anchor:au_bad · offset_lower] Z(绝对零点=0) − O_T1|1(代次偏移) ≤ -5\n  沿环把各不等式相加，左端变量全部 telescoping 为 0，右端之和 = -3；可行性要求 0 ≤ -3，但 -3 < 0，故该约束链矛盾。",
+      "signature": [
+        [
+          "anchor",
+          "au_bad",
+          "offset_lower"
+        ],
+        [
+          "anchor",
+          "au_ok",
+          "offset_upper"
+        ]
+      ],
+      "orientation_count": 2,
+      "first_orientation_text": "票 k_impossible 取分支 +"
+    }
+  ],
+  "contradiction_summary": {
+    "orientation_branches": 2,
+    "distinct_chains": 1,
+    "message": "所有票排序分支均不存在可行赋值；以下为最短的违反约束链。"
+  }
+}

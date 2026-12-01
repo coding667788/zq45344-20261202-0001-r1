@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "相等边界夹具",
+    "description": "exact_gap 为 min=max=5 的相等间隔票（跨代次、零误差、空锚），两种排序分支都可行 → 时差端点 ±5；zero_gap 与同刻度零误差事件共同把 simul 查询钉在 0（同时）。"
+  },
+  "terminals": ["T1", "T2"],
+  "events": [
+    {"id": "z1", "terminal": "T1", "generation": 1, "tick": 7, "error": 0},
+    {"id": "z2", "terminal": "T1", "generation": 1, "tick": 7, "error": 0},
+    {"id": "e1", "terminal": "T2", "generation": 1, "tick": 0, "error": 0},
+    {"id": "e2", "terminal": "T2", "generation": 2, "tick": 0, "error": 0}
+  ],
+  "anchors": [],
+  "degraded_anchors": [],
+  "tickets": [
+    {"id": "exact_gap", "a": "e1", "b": "e2", "min_gap": 5, "max_gap": 5},
+    {"id": "zero_gap", "a": "z1", "b": "z2", "min_gap": 0, "max_gap": 0}
+  ],
+  "queries": [
+    {"id": "simul_zero", "a": "z1", "b": "z2"},
+    {"id": "exact_gap_pair", "a": "e1", "b": "e2"}
+  ]
+}

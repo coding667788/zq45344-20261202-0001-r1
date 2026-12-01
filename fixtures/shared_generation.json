@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "共享代际收窄对照夹具",
+    "description": "s1/s2 共享 T1 代次 1 且无锚点，代次偏移在时差中抵消；c1/c2 分属 T2 两个代次，各有 ±5 的授权偏移区间。刻度差与误差完全同构，用于对照共享代际使差值收窄。"
+  },
+  "terminals": ["T1", "T2"],
+  "events": [
+    {"id": "s1", "terminal": "T1", "generation": 1, "tick": 100, "error": 2},
+    {"id": "s2", "terminal": "T1", "generation": 1, "tick": 104, "error": 1},
+    {"id": "c1", "terminal": "T2", "generation": 1, "tick": 100, "error": 2},
+    {"id": "c2", "terminal": "T2", "generation": 2, "tick": 104, "error": 1}
+  ],
+  "anchors": [
+    {"id": "ac1", "terminal": "T2", "generation": 1, "offset_min": -5, "offset_max": 5},
+    {"id": "ac2", "terminal": "T2", "generation": 2, "offset_min": -5, "offset_max": 5}
+  ],
+  "degraded_anchors": [],
+  "tickets": [],
+  "queries": [
+    {"id": "shared_generation", "a": "s1", "b": "s2"},
+    {"id": "cross_generation_anchored", "a": "c1", "b": "c2"}
+  ]
+}

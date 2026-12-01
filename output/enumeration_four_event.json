@@ -1,0 +1,283 @@
+{
+  "stats": {
+    "enumerated_candidates": 3375,
+    "feasible_assignments": 1547
+  },
+  "queries": {
+    "q1_e1e2": {
+      "min_delta": 3,
+      "max_delta": 8,
+      "min_assignment": {
+        "true_times": {
+          "e1": 13,
+          "e2": 16,
+          "e3": 21,
+          "e4": 11
+        },
+        "generation_offsets": [
+          {
+            "terminal": "T1",
+            "generation": 1,
+            "generation_key": "T1|1",
+            "offset": 1
+          },
+          {
+            "terminal": "T2",
+            "generation": 1,
+            "generation_key": "T2|1",
+            "offset": 0
+          },
+          {
+            "terminal": "T2",
+            "generation": 2,
+            "generation_key": "T2|2",
+            "offset": 6
+          }
+        ]
+      },
+      "max_assignment": {
+        "true_times": {
+          "e1": 9,
+          "e2": 17,
+          "e3": 21,
+          "e4": 11
+        },
+        "generation_offsets": [
+          {
+            "terminal": "T1",
+            "generation": 1,
+            "generation_key": "T1|1",
+            "offset": 1
+          },
+          {
+            "terminal": "T2",
+            "generation": 1,
+            "generation_key": "T2|1",
+            "offset": 0
+          },
+          {
+            "terminal": "T2",
+            "generation": 2,
+            "generation_key": "T2|2",
+            "offset": 6
+          }
+        ]
+      },
+      "attainable_deltas": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "q2_e2e3": {
+      "min_delta": 4,
+      "max_delta": 9,
+      "min_assignment": {
+        "true_times": {
+          "e1": 9,
+          "e2": 17,
+          "e3": 21,
+          "e4": 11
+        },
+        "generation_offsets": [
+          {
+            "terminal": "T1",
+            "generation": 1,
+            "generation_key": "T1|1",
+            "offset": 1
+          },
+          {
+            "terminal": "T2",
+            "generation": 1,
+            "generation_key": "T2|1",
+            "offset": 0
+          },
+          {
+            "terminal": "T2",
+            "generation": 2,
+            "generation_key": "T2|2",
+            "offset": 6
+          }
+        ]
+      },
+      "max_assignment": {
+        "true_times": {
+          "e1": 9,
+          "e2": 16,
+          "e3": 25,
+          "e4": 11
+        },
+        "generation_offsets": [
+          {
+            "terminal": "T1",
+            "generation": 1,
+            "generation_key": "T1|1",
+            "offset": 1
+          },
+          {
+            "terminal": "T2",
+            "generation": 1,
+            "generation_key": "T2|1",
+            "offset": 3
+          },
+          {
+            "terminal": "T2",
+            "generation": 2,
+            "generation_key": "T2|2",
+            "offset": 6
+          }
+        ]
+      },
+      "attainable_deltas": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "q3_e3e4": {
+      "min_delta": -15,
+      "max_delta": -10,
+      "min_assignment": {
+        "true_times": {
+          "e1": 9,
+          "e2": 17,
+          "e3": 26,
+          "e4": 11
+        },
+        "generation_offsets": [
+          {
+            "terminal": "T1",
+            "generation": 1,
+            "generation_key": "T1|1",
+            "offset": 1
+          },
+          {
+            "terminal": "T2",
+            "generation": 1,
+            "generation_key": "T2|1",
+            "offset": 4
+          },
+          {
+            "terminal": "T2",
+            "generation": 2,
+            "generation_key": "T2|2",
+            "offset": 6
+          }
+        ]
+      },
+      "max_assignment": {
+        "true_times": {
+          "e1": 9,
+          "e2": 16,
+          "e3": 21,
+          "e4": 11
+        },
+        "generation_offsets": [
+          {
+            "terminal": "T1",
+            "generation": 1,
+            "generation_key": "T1|1",
+            "offset": 1
+          },
+          {
+            "terminal": "T2",
+            "generation": 1,
+            "generation_key": "T2|1",
+            "offset": 0
+          },
+          {
+            "terminal": "T2",
+            "generation": 2,
+            "generation_key": "T2|2",
+            "offset": 6
+          }
+        ]
+      },
+      "attainable_deltas": [
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10
+      ]
+    },
+    "q4_e1e4": {
+      "min_delta": -4,
+      "max_delta": 4,
+      "min_assignment": {
+        "true_times": {
+          "e1": 15,
+          "e2": 18,
+          "e3": 22,
+          "e4": 11
+        },
+        "generation_offsets": [
+          {
+            "terminal": "T1",
+            "generation": 1,
+            "generation_key": "T1|1",
+            "offset": 3
+          },
+          {
+            "terminal": "T2",
+            "generation": 1,
+            "generation_key": "T2|1",
+            "offset": 0
+          },
+          {
+            "terminal": "T2",
+            "generation": 2,
+            "generation_key": "T2|2",
+            "offset": 6
+          }
+        ]
+      },
+      "max_assignment": {
+        "true_times": {
+          "e1": 9,
+          "e2": 16,
+          "e3": 23,
+          "e4": 13
+        },
+        "generation_offsets": [
+          {
+            "terminal": "T1",
+            "generation": 1,
+            "generation_key": "T1|1",
+            "offset": 1
+          },
+          {
+            "terminal": "T2",
+            "generation": 1,
+            "generation_key": "T2|1",
+            "offset": 1
+          },
+          {
+            "terminal": "T2",
+            "generation": 2,
+            "generation_key": "T2|2",
+            "offset": 8
+          }
+        ]
+      },
+      "attainable_deltas": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  }
+}

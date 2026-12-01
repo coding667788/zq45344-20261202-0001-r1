@@ -1,0 +1,815 @@
+{
+  "status": "feasible",
+  "scale": {
+    "terminals": 2,
+    "events": 4,
+    "authorized_anchors": 3,
+    "degraded_anchors": 1,
+    "tickets": 3,
+    "constraints_active": 6,
+    "queries": 4,
+    "orientation_branches": 8,
+    "feasible_orientation_branches": 1
+  },
+  "diagnostics": {
+    "degraded_anchors": [
+      {
+        "id": "d1",
+        "terminal": "T1",
+        "generation": 1,
+        "offset_interval": [
+          99,
+          99
+        ],
+        "note": "降级锚点被排除在求解约束之外，仅出现在诊断中"
+      }
+    ]
+  },
+  "orientations": [
+    {
+      "index": 0,
+      "code": "k1:+;k2:+;k3:+",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "anchor",
+          "a2",
+          "offset_lower"
+        ],
+        [
+          "anchor",
+          "a3",
+          "offset_upper"
+        ],
+        [
+          "event",
+          "e3",
+          "truth_lower"
+        ],
+        [
+          "event",
+          "e4",
+          "truth_upper"
+        ],
+        [
+          "ticket",
+          "k3",
+          "gap_plus_low"
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "code": "k1:+;k2:+;k3:-",
+      "feasible": true
+    },
+    {
+      "index": 2,
+      "code": "k1:+;k2:-;k3:+",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "anchor",
+          "a2",
+          "offset_lower"
+        ],
+        [
+          "anchor",
+          "a3",
+          "offset_upper"
+        ],
+        [
+          "event",
+          "e3",
+          "truth_lower"
+        ],
+        [
+          "event",
+          "e4",
+          "truth_upper"
+        ],
+        [
+          "ticket",
+          "k3",
+          "gap_plus_low"
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "code": "k1:+;k2:-;k3:-",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "anchor",
+          "a1",
+          "offset_upper"
+        ],
+        [
+          "anchor",
+          "a2",
+          "offset_lower"
+        ],
+        [
+          "event",
+          "e2",
+          "truth_upper"
+        ],
+        [
+          "event",
+          "e3",
+          "truth_lower"
+        ],
+        [
+          "ticket",
+          "k2",
+          "gap_minus_low"
+        ]
+      ]
+    },
+    {
+      "index": 4,
+      "code": "k1:-;k2:+;k3:+",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "event",
+          "e1",
+          "truth_upper"
+        ],
+        [
+          "event",
+          "e2",
+          "truth_lower"
+        ],
+        [
+          "ticket",
+          "k1",
+          "gap_minus_low"
+        ]
+      ]
+    },
+    {
+      "index": 5,
+      "code": "k1:-;k2:+;k3:-",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "event",
+          "e1",
+          "truth_upper"
+        ],
+        [
+          "event",
+          "e2",
+          "truth_lower"
+        ],
+        [
+          "ticket",
+          "k1",
+          "gap_minus_low"
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "code": "k1:-;k2:-;k3:+",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "event",
+          "e1",
+          "truth_upper"
+        ],
+        [
+          "event",
+          "e2",
+          "truth_lower"
+        ],
+        [
+          "ticket",
+          "k1",
+          "gap_minus_low"
+        ]
+      ]
+    },
+    {
+      "index": 7,
+      "code": "k1:-;k2:-;k3:-",
+      "feasible": false,
+      "chain_signature": [
+        [
+          "event",
+          "e1",
+          "truth_upper"
+        ],
+        [
+          "event",
+          "e2",
+          "truth_lower"
+        ],
+        [
+          "ticket",
+          "k1",
+          "gap_minus_low"
+        ]
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1_e1e2",
+      "a": "e1",
+      "b": "e2",
+      "delta_definition": "Delta = T_e2 - T_e1",
+      "min_delta": 3,
+      "max_delta": 8,
+      "min_unbounded": false,
+      "max_unbounded": false,
+      "code": "a_before_or_simultaneous",
+      "ordering": "T_b 不早于 T_a",
+      "summary": "时差恒 ≥ 3：查询中第二个事件不早于第一个",
+      "branch_bounds": [
+        {
+          "branch_index": 1,
+          "code": "k1:+;k2:+;k3:-",
+          "min_delta": 3,
+          "max_delta": 8
+        }
+      ],
+      "min_endpoint": {
+        "side": "min",
+        "claimed_delta": 3,
+        "actual_delta": 3,
+        "branch_orientation": {
+          "k1": "+",
+          "k2": "+",
+          "k3": "-"
+        },
+        "assignment": {
+          "true_times": {
+            "e1": 14,
+            "e2": 17,
+            "e3": 21,
+            "e4": 11
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 2
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 3
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 6
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [
+            {
+              "kind": "degraded_anchor",
+              "ref": "d1",
+              "terminal": "T1",
+              "generation": 1,
+              "required_offset_interval": [
+                99,
+                99
+              ],
+              "assigned_offset": 2,
+              "satisfied": false,
+              "note": "降级锚点不参与求解与可行性判定，仅在此报告；赋值与该降级锚点不相容（它本就被排除在约束之外）。"
+            }
+          ],
+          "deltas": {
+            "q1_e1e2": 3,
+            "q2_e2e3": 4,
+            "q3_e3e4": -10,
+            "q4_e1e4": -3
+          }
+        }
+      },
+      "max_endpoint": {
+        "side": "max",
+        "claimed_delta": 8,
+        "actual_delta": 8,
+        "branch_orientation": {
+          "k1": "+",
+          "k2": "+",
+          "k3": "-"
+        },
+        "assignment": {
+          "true_times": {
+            "e1": 9,
+            "e2": 17,
+            "e3": 21,
+            "e4": 11
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 1
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 3
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 6
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [
+            {
+              "kind": "degraded_anchor",
+              "ref": "d1",
+              "terminal": "T1",
+              "generation": 1,
+              "required_offset_interval": [
+                99,
+                99
+              ],
+              "assigned_offset": 1,
+              "satisfied": false,
+              "note": "降级锚点不参与求解与可行性判定，仅在此报告；赋值与该降级锚点不相容（它本就被排除在约束之外）。"
+            }
+          ],
+          "deltas": {
+            "q1_e1e2": 8,
+            "q2_e2e3": 4,
+            "q3_e3e4": -10,
+            "q4_e1e4": 2
+          }
+        }
+      },
+      "unbounded_evidence": null
+    },
+    {
+      "id": "q2_e2e3",
+      "a": "e2",
+      "b": "e3",
+      "delta_definition": "Delta = T_e3 - T_e2",
+      "min_delta": 4,
+      "max_delta": 9,
+      "min_unbounded": false,
+      "max_unbounded": false,
+      "code": "a_before_or_simultaneous",
+      "ordering": "T_b 不早于 T_a",
+      "summary": "时差恒 ≥ 4：查询中第二个事件不早于第一个",
+      "branch_bounds": [
+        {
+          "branch_index": 1,
+          "code": "k1:+;k2:+;k3:-",
+          "min_delta": 4,
+          "max_delta": 9
+        }
+      ],
+      "min_endpoint": {
+        "side": "min",
+        "claimed_delta": 4,
+        "actual_delta": 4,
+        "branch_orientation": {
+          "k1": "+",
+          "k2": "+",
+          "k3": "-"
+        },
+        "assignment": {
+          "true_times": {
+            "e1": 14,
+            "e2": 17,
+            "e3": 21,
+            "e4": 11
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 2
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 3
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 6
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [
+            {
+              "kind": "degraded_anchor",
+              "ref": "d1",
+              "terminal": "T1",
+              "generation": 1,
+              "required_offset_interval": [
+                99,
+                99
+              ],
+              "assigned_offset": 2,
+              "satisfied": false,
+              "note": "降级锚点不参与求解与可行性判定，仅在此报告；赋值与该降级锚点不相容（它本就被排除在约束之外）。"
+            }
+          ],
+          "deltas": {
+            "q1_e1e2": 3,
+            "q2_e2e3": 4,
+            "q3_e3e4": -10,
+            "q4_e1e4": -3
+          }
+        }
+      },
+      "max_endpoint": {
+        "side": "max",
+        "claimed_delta": 9,
+        "actual_delta": 9,
+        "branch_orientation": {
+          "k1": "+",
+          "k2": "+",
+          "k3": "-"
+        },
+        "assignment": {
+          "true_times": {
+            "e1": 13,
+            "e2": 16,
+            "e3": 25,
+            "e4": 13
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 1
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 4
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 8
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [
+            {
+              "kind": "degraded_anchor",
+              "ref": "d1",
+              "terminal": "T1",
+              "generation": 1,
+              "required_offset_interval": [
+                99,
+                99
+              ],
+              "assigned_offset": 1,
+              "satisfied": false,
+              "note": "降级锚点不参与求解与可行性判定，仅在此报告；赋值与该降级锚点不相容（它本就被排除在约束之外）。"
+            }
+          ],
+          "deltas": {
+            "q1_e1e2": 3,
+            "q2_e2e3": 9,
+            "q3_e3e4": -12,
+            "q4_e1e4": 0
+          }
+        }
+      },
+      "unbounded_evidence": null
+    },
+    {
+      "id": "q3_e3e4",
+      "a": "e3",
+      "b": "e4",
+      "delta_definition": "Delta = T_e4 - T_e3",
+      "min_delta": -15,
+      "max_delta": -10,
+      "min_unbounded": false,
+      "max_unbounded": false,
+      "code": "b_before_or_simultaneous",
+      "ordering": "T_b 不晚于 T_a",
+      "summary": "时差恒 ≤ -10：查询中第二个事件不晚于第一个",
+      "branch_bounds": [
+        {
+          "branch_index": 1,
+          "code": "k1:+;k2:+;k3:-",
+          "min_delta": -15,
+          "max_delta": -10
+        }
+      ],
+      "min_endpoint": {
+        "side": "min",
+        "claimed_delta": -15,
+        "actual_delta": -15,
+        "branch_orientation": {
+          "k1": "+",
+          "k2": "+",
+          "k3": "-"
+        },
+        "assignment": {
+          "true_times": {
+            "e1": 15,
+            "e2": 20,
+            "e3": 26,
+            "e4": 11
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 3
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 4
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 6
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [
+            {
+              "kind": "degraded_anchor",
+              "ref": "d1",
+              "terminal": "T1",
+              "generation": 1,
+              "required_offset_interval": [
+                99,
+                99
+              ],
+              "assigned_offset": 3,
+              "satisfied": false,
+              "note": "降级锚点不参与求解与可行性判定，仅在此报告；赋值与该降级锚点不相容（它本就被排除在约束之外）。"
+            }
+          ],
+          "deltas": {
+            "q1_e1e2": 5,
+            "q2_e2e3": 6,
+            "q3_e3e4": -15,
+            "q4_e1e4": -4
+          }
+        }
+      },
+      "max_endpoint": {
+        "side": "max",
+        "claimed_delta": -10,
+        "actual_delta": -10,
+        "branch_orientation": {
+          "k1": "+",
+          "k2": "+",
+          "k3": "-"
+        },
+        "assignment": {
+          "true_times": {
+            "e1": 14,
+            "e2": 17,
+            "e3": 21,
+            "e4": 11
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 2
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 3
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 6
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [
+            {
+              "kind": "degraded_anchor",
+              "ref": "d1",
+              "terminal": "T1",
+              "generation": 1,
+              "required_offset_interval": [
+                99,
+                99
+              ],
+              "assigned_offset": 2,
+              "satisfied": false,
+              "note": "降级锚点不参与求解与可行性判定，仅在此报告；赋值与该降级锚点不相容（它本就被排除在约束之外）。"
+            }
+          ],
+          "deltas": {
+            "q1_e1e2": 3,
+            "q2_e2e3": 4,
+            "q3_e3e4": -10,
+            "q4_e1e4": -3
+          }
+        }
+      },
+      "unbounded_evidence": null
+    },
+    {
+      "id": "q4_e1e4",
+      "a": "e1",
+      "b": "e4",
+      "delta_definition": "Delta = T_e4 - T_e1",
+      "min_delta": -4,
+      "max_delta": 4,
+      "min_unbounded": false,
+      "max_unbounded": false,
+      "code": "both_orderings",
+      "ordering": "两种排序都可达",
+      "summary": "范围 [-4, 4] 横跨正负：T_b 可早于也可晚于 T_a",
+      "branch_bounds": [
+        {
+          "branch_index": 1,
+          "code": "k1:+;k2:+;k3:-",
+          "min_delta": -4,
+          "max_delta": 4
+        }
+      ],
+      "min_endpoint": {
+        "side": "min",
+        "claimed_delta": -4,
+        "actual_delta": -4,
+        "branch_orientation": {
+          "k1": "+",
+          "k2": "+",
+          "k3": "-"
+        },
+        "assignment": {
+          "true_times": {
+            "e1": 15,
+            "e2": 18,
+            "e3": 22,
+            "e4": 11
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 3
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 4
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 6
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [
+            {
+              "kind": "degraded_anchor",
+              "ref": "d1",
+              "terminal": "T1",
+              "generation": 1,
+              "required_offset_interval": [
+                99,
+                99
+              ],
+              "assigned_offset": 3,
+              "satisfied": false,
+              "note": "降级锚点不参与求解与可行性判定，仅在此报告；赋值与该降级锚点不相容（它本就被排除在约束之外）。"
+            }
+          ],
+          "deltas": {
+            "q1_e1e2": 3,
+            "q2_e2e3": 4,
+            "q3_e3e4": -11,
+            "q4_e1e4": -4
+          }
+        }
+      },
+      "max_endpoint": {
+        "side": "max",
+        "claimed_delta": 4,
+        "actual_delta": 4,
+        "branch_orientation": {
+          "k1": "+",
+          "k2": "+",
+          "k3": "-"
+        },
+        "assignment": {
+          "true_times": {
+            "e1": 9,
+            "e2": 17,
+            "e3": 23,
+            "e4": 13
+          },
+          "generation_offsets": [
+            {
+              "terminal": "T1",
+              "generation": 1,
+              "generation_key": "T1|1",
+              "offset": 1
+            },
+            {
+              "terminal": "T2",
+              "generation": 1,
+              "generation_key": "T2|1",
+              "offset": 4
+            },
+            {
+              "terminal": "T2",
+              "generation": 2,
+              "generation_key": "T2|2",
+              "offset": 8
+            }
+          ]
+        },
+        "check": {
+          "ok": true,
+          "violations": [],
+          "diagnostics": [
+            {
+              "kind": "degraded_anchor",
+              "ref": "d1",
+              "terminal": "T1",
+              "generation": 1,
+              "required_offset_interval": [
+                99,
+                99
+              ],
+              "assigned_offset": 1,
+              "satisfied": false,
+              "note": "降级锚点不参与求解与可行性判定，仅在此报告；赋值与该降级锚点不相容（它本就被排除在约束之外）。"
+            }
+          ],
+          "deltas": {
+            "q1_e1e2": 8,
+            "q2_e2e3": 6,
+            "q3_e3e4": -10,
+            "q4_e1e4": 4
+          }
+        }
+      },
+      "unbounded_evidence": null
+    }
+  ],
+  "violated_chain": null,
+  "contradictions": []
+}
